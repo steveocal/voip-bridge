@@ -68,10 +68,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;b
 .entry{display:flex;align-items:center;gap:8px;padding:8px 16px}
 .entry input{flex:1;min-width:0;width:0;padding:13px 14px;border:none;border-radius:12px;background:#1a1a1a;color:#fff;font-size:20px;letter-spacing:.5px;outline:none}
 .entry input::placeholder{color:#666}
-.ct-field{position:relative;flex:1;min-width:0;display:flex}
-.ct-field input{padding-right:44px}
-.ct-x{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:30px;height:30px;border:none;border-radius:15px;background:#333;color:#ddd;font-size:14px;line-height:1;cursor:pointer;padding:0}
-.ct-x.hidden{display:none}
 .backspace{width:46px;height:46px;border:none;border-radius:12px;background:#1a1a1a;color:#ccc;font-size:20px;cursor:pointer}
 .suggestions{padding:0 16px 6px;min-height:0}
 .sugg-row{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:10px;background:#1a1a1a;margin-bottom:6px;cursor:pointer}
@@ -83,7 +79,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;b
 .key{height:66px;border:none;border-radius:50%;background:#222;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;user-select:none;transition:transform .05s}
 .key:active{transform:scale(.94);background:#2c2c2c}
 .key .digit{font-size:26px;line-height:1;font-weight:500}
-.key .letters{font-size:10px;letter-spacing:2px;color:#999;margin-top:2px}
+.key .letters{font-size:9px;letter-spacing:2px;color:#999;margin-top:2px}
 /* call action */
 .callbar{display:flex;justify-content:center;gap:24px;padding:14px 0 8px}
 .call-btn{width:64px;height:64px;border-radius:50%;border:none;font-size:26px;cursor:pointer;background:linear-gradient(135deg,#34d399,#10b981);box-shadow:0 4px 18px rgba(16,185,129,.4)}
@@ -190,8 +186,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;b
 #view-dial .call-panel{flex:1;flex-shrink:1;overflow-y:auto;min-height:0}
 .dial-bottom{flex-shrink:0}
 .view h2{font-size:15px;color:#999;margin:10px 0;font-weight:600}
-.contact-row{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid #444}
-.hist-row{padding:4px 4px;border-bottom:1px solid #444;cursor:pointer}
+.contact-row{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid #222}
+.hist-row{padding:4px 4px;border-bottom:1px solid #1c1c1c;cursor:pointer}
 .hist-main{display:flex;align-items:center;gap:8px;min-height:34px}
 .hist-row .ic{font-size:18px}
 .hist-row .dir-ic{font-size:16px;width:18px}
@@ -262,7 +258,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;b
 .empty{color:#666;text-align:center;padding:28px 0;font-size:14px}
 .day-head{font-size:11px;font-weight:700;letter-spacing:.5px;color:#888;text-transform:uppercase;padding:14px 4px 6px;position:sticky;top:0;z-index:2;background:#000}
 .contact-row.selected{background:#262626;border-radius:10px;padding-left:8px;padding-right:8px}
-.msg-row{display:flex;align-items:flex-start;gap:12px;padding:12px 4px;border-bottom:1px solid #444}
+.msg-row{display:flex;align-items:flex-start;gap:12px;padding:12px 4px;border-bottom:1px solid #222}
 .msg-row .ic{font-size:18px}
 .msg-row .who{font-size:14px;font-weight:600}
 .msg-row .subj{font-size:13px;color:#ccc;margin-top:1px}
@@ -600,7 +596,7 @@ input.vm-name{padding:7px 8px;border:none;border-radius:8px;background:#1a1a1a;c
 .src-tag{font-size:12px;margin-left:6px;opacity:.8}
 .msg-row .subj{color:#e6e6e6}
 /* favourites star */
-.fav-star{flex-shrink:0;background:none;border:none;font-size:24px;line-height:1;cursor:pointer;padding:2px 4px;color:#888;width:38px}
+.fav-star{flex-shrink:0;background:none;border:none;font-size:24px;line-height:1;cursor:pointer;padding:2px 4px;color:#555;width:38px;margin-left:auto}
 .fav-star.on{color:#f7c948}
 /* in-call panel: tabs (Sales/Quotations, Call History, Emails, Notes, Jot) */
 .call-panel{margin:8px 16px 0;background:#1a1a1a;border:1px solid #2c2c2c;border-radius:14px;overflow:hidden}
@@ -613,7 +609,7 @@ input.vm-name{padding:7px 8px;border:none;border-radius:8px;background:#1a1a1a;c
 .cp-body{padding:12px 14px;max-height:500px;overflow-y:auto}
 .cp-pane textarea{width:100%;min-height:120px;background:#111;border:1px solid #2c2c2c;border-radius:10px;color:#fff;font-size:14px;padding:12px 14px;outline:none;resize:none;font-family:inherit;line-height:1.5}
 .cp-pane .tox-tinymce{border-color:#2c2c2c}
-.cp-quote-row{display:flex;justify-content:space-between;gap:8px;padding:10px 4px;border-bottom:1px solid #444;font-size:14px}
+.cp-quote-row{display:flex;justify-content:space-between;gap:8px;padding:10px 4px;border-bottom:1px solid #222;font-size:14px}
 .cp-quote-row .n{font-weight:600}
 .cp-quote-row .n .dt{font-weight:400;color:#999;font-size:12px}
 .cp-quote-row .items{color:#ccc;font-size:12.5px;font-family:ui-monospace,Menlo,Consolas,monospace;margin-top:2px}
@@ -1283,11 +1279,9 @@ input.vm-name{padding:7px 8px;border:none;border-radius:8px;background:#1a1a1a;c
       <div class="dial-scroll" id="contacts-list"><div class="empty">Type to search</div></div>
       <div class="dial-bottom" id="ct-bottom">
         <div class="entry" id="ct-entry">
-          <div class="ct-field">
-            <input id="contact-search" type="text" placeholder="Search contacts (name, number or T9)" autocomplete="off" autocapitalize="off">
-            <button class="ct-x hidden" id="ct-clear" title="Clear search" aria-label="Clear search">✕</button>
-          </div>
+          <input id="contact-search" type="text" placeholder="Search contacts (name, number or T9)" autocomplete="off" autocapitalize="off">
           <button class="backspace" id="ct-back" title="Backspace" aria-label="Backspace">⌫</button>
+          <button class="backspace" id="ct-clear" title="Clear all" aria-label="Clear all">✕</button>
         </div>
         <div class="dialpad hidden" id="ct-dialpad">
           <button class="key" data-d="1"><span class="digit">1</span><span class="letters"></span></button>
@@ -1537,8 +1531,8 @@ defParam(G_LIST, "callPanelHistoryLimit", "Call history in call panel", 20, { mi
 defParam(G_LIST, "suggestionsLimit", "Contact suggestions while dialling", 6, { min: 1, max: 30 });
 defParam(G_LIST, "contactsLimit", "Contacts loaded", 100, { min: 1, max: 1000, step: 10 });
 defParam(G_LIST, "callPanelMessagesLimit", "Emails in call panel", 100, { min: 1, max: 500, step: 10 });
-defParam(G_LIST, "contactMessagesLimit", "Emails per contact", 100, { min: 1, max: 500, step: 10 });
-defParam(G_LIST, "contactOrdersLimit", "Sales orders per contact", 100, { min: 1, max: 100, step: 5 });
+defParam(G_LIST, "contactMessagesLimit", "Emails per contact", 50, { min: 1, max: 500, step: 10 });
+defParam(G_LIST, "contactOrdersLimit", "Sales orders per contact", 20, { min: 1, max: 100, step: 5 });
 defParam(G_LIST, "recentMessagesDays", "Recent emails: days back", 7, { unit: "days", min: 1, max: 90 });
 defParam(G_LIST, "recentMessagesLimit", "Recent emails: max", 50, { min: 1, max: 500, step: 10 });
 
@@ -4192,9 +4186,9 @@ function loadQuotationsTab() {
 
 // Last 100 emails for the identified caller — reuses the same /messages
 // endpoint, row renderer, and cache as the full-screen Messages view
-// (loadMessages/renderMessageRow below), filtered to emails (isEmailMsg):
-// that endpoint also returns Odoo's internal mail.message notes, which
-// aren't "emails". Tapping a row opens it straight away —
+// (loadMessages/renderMessageRow below), filtered down to Gmail-sourced
+// entries only (that endpoint also returns Odoo's internal mail.message
+// notes, which aren't "emails"). Tapping a row opens it straight away —
 // no select-then-tap-again dance, since this is a quick glance mid-call
 // rather than the full Messages screen's reply/compose workflow.
 function loadEmailsTab() {
@@ -4202,7 +4196,7 @@ function loadEmailsTab() {
   if (!currentCallPartner) { el.innerHTML = '<div class="empty">No matching contact yet</div>'; return; }
   el.innerHTML = '<div class="empty">Loading…</div>';
   fetch(API + "/messages?contact=" + encodeURIComponent(currentCallPartner.id) + "&limit=" + PV.callPanelMessagesLimit).then(function(r){return r.json();}).then(function(d){
-    var msgs = (d.messages || []).filter(isEmailMsg);
+    var msgs = (d.messages || []).filter(function(m) { return m.source === "gmail"; });
     if (!msgs.length) { el.innerHTML = '<div class="empty">No emails found</div>'; return; }
     el.innerHTML = msgs.map(function(m) { return renderMessageRow(m); }).join("");
   }).catch(function(){ el.innerHTML = '<div class="empty">Error loading emails</div>'; });
@@ -7179,7 +7173,7 @@ function contactRowHtml(c, showSrc) {
   var star = '<button class="fav-star' + (isFav(c.id) ? ' on' : '') + '" data-id="' + esc(c.id) + '">★</button>';
   var name = src === "odoo" ? '<span class="cname-text" title="Click to rename">' + esc(c.name) + '</span>' : esc(c.name);
   var more = c.numbers && c.numbers.length > 1 ? ' +' + (c.numbers.length - 1) : '';
-  return '<div class="contact-row' + sel + '" data-id="' + esc(c.id) + '" data-key="c-' + esc(c.id) + '">' + star + '<div style="flex:1;min-width:0"><div class="cname">' + name + (c.is_company ? " 🏢" : "") + (showSrc ? SRC_TAG[src] : "") + '<span class="cname-status"></span></div>' + (num ? '<div class="sub">' + esc(num) + more + '</div>' : '') + (c.email ? '<div class="sub">' + esc(c.email) + '</div>' : '') + '</div>' + (num ? '<button class="mini-call" data-num="' + esc(num) + '">📞</button>' : '') + '</div>';
+  return '<div class="contact-row' + sel + '" data-id="' + esc(c.id) + '" data-key="c-' + esc(c.id) + '"><div style="flex:1;min-width:0"><div class="cname">' + name + (c.is_company ? " 🏢" : "") + (showSrc ? SRC_TAG[src] : "") + '<span class="cname-status"></span></div>' + (num ? '<div class="sub">' + esc(num) + more + '</div>' : '') + (c.email ? '<div class="sub">' + esc(c.email) + '</div>' : '') + '</div>' + star + (num ? '<button class="mini-call" data-num="' + esc(num) + '">📞</button>' : '') + '</div>';
 }
 var contactsSeq = 0;
 function loadContacts(q) {
@@ -7221,7 +7215,6 @@ function loadContacts(q) {
 }
 function onContactSearch() {
   var q = document.getElementById("contact-search").value.trim();
-  document.getElementById("ct-clear").classList.toggle("hidden", !document.getElementById("contact-search").value);
   if (contactTimer) clearTimeout(contactTimer);
   contactTimer = setTimeout(function() { loadContacts(q); }, PV.contactsDebounceMs);
 }
@@ -7240,6 +7233,7 @@ document.getElementById("ct-back").addEventListener("click", function() {
 });
 document.getElementById("ct-clear").addEventListener("click", function() {
   var inp = document.getElementById("contact-search");
+  if (!inp.value) return;
   inp.value = ""; onContactSearch();
 });
 var ctPressTimer = null, ctLongFired = false;
@@ -7550,7 +7544,6 @@ function loadContactSales() {
   el.innerHTML = '<div class="empty">Loading…</div>';
   fetch(API + "/quotations?contact=" + encodeURIComponent(id) + "&limit=" + PV.contactOrdersLimit).then(function(r) { return r.json(); }).then(function(d) {
     if (!ctContact || ctContact.id !== id) return;
-    if (d.error) { el.innerHTML = '<div class="empty">' + esc(d.error) + '</div>'; return; }
     var list = d.quotations || [];
     if (!list.length) { el.innerHTML = '<div class="empty">No sales orders found</div>'; return; }
     el.innerHTML = list.map(function(o) {
@@ -7565,17 +7558,12 @@ function loadContactSales() {
 function orderStateLabel(st) {
   return { draft: "Quotation", sent: "Quotation sent", sale: "Sales order", done: "Locked", cancel: "Cancelled" }[st] || st;
 }
-// Gmail mail, plus Odoo mail that is an email (sent or received). Odoo's chatter
-// notes and stage notifications are not emails and stay out.
-function isEmailMsg(m) {
-  return m.source === "gmail" || m.message_type === "email" || m.message_type === "email_outgoing";
-}
 function loadContactMessages() {
   var el = document.getElementById("ct-pane-messages"), id = ctContact.id;
   el.innerHTML = '<div class="empty">Loading…</div>';
   fetch(API + "/messages?contact=" + encodeURIComponent(id) + "&limit=" + PV.contactMessagesLimit).then(function(r) { return r.json(); }).then(function(d) {
     if (!ctContact || ctContact.id !== id) return;
-    var msgs = (d.messages || []).filter(isEmailMsg);
+    var msgs = (d.messages || []).filter(function(m) { return m.source === "gmail" || m.message_type === "email"; });
     if (!msgs.length) { el.innerHTML = '<div class="empty">No emails found</div>'; return; }
     el.innerHTML = msgs.map(function(m) { return renderMessageRow(m); }).join("");
   }).catch(function() { el.innerHTML = '<div class="empty">Error loading emails</div>'; });
@@ -7982,7 +7970,7 @@ function loadMessages() {
   el.innerHTML = '<div class="empty">Downloading emails…</div>';
   messagesCache = {};
   fetch(API + "/messages?contact=" + encodeURIComponent(activeContact.id) + "&limit=" + PV.contactMessagesLimit).then(function(r){return r.json();}).then(function(d){
-    var msgs = (d.messages || []).filter(isEmailMsg);
+    var msgs = (d.messages || []).filter(function(m) { return m.source === "gmail" || m.message_type === "email"; });
     if (!msgs.length) { el.innerHTML = '<div class="empty">No emails found</div>'; return; }
     el.innerHTML = msgs.map(function(m) { return renderMessageRow(m); }).join("");
   }).catch(function(){ el.innerHTML = '<div class="empty">Error loading emails</div>'; });

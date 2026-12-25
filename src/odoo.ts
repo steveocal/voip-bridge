@@ -967,26 +967,29 @@ async function fetchOrderItemSummaries(env: Env, uid: number, orderIds: number[]
   return out;
 }
 
-/** Live search of sale.order for a partner (quotations and sales orders, all
- *  states). Throws when Odoo can't be reached or refuses the search, so the
- *  dashboard can say so instead of showing "no sales orders". */
-export async function searchQuotations(env: Env, partnerId: number, limit = 100): Promise<Quotation[]> {
-  const uid = await odooAuth(env);
-  if (!uid) throw new Error("Odoo login failed");
-  const r = await odooCall(env, uid, "sale.order", "search_read",
-    [[["partner_id", "child_of", partnerId]]],
-    { fields: ["id", "name", "state", "amount_total", "date_order"], limit, order: "date_order desc" });
-  if (r.fault) throw new Error("Odoo sale.order search failed: " + r.fault);
-  const orders = ((r.parsed ?? []) as unknown as Array<Record<string, unknown>>);
-  const itemSummaries = await fetchOrderItemSummaries(env, uid, orders.map(o => o.id as number));
-  return orders.map(o => ({
-    id: o.id as number,
-    name: s(o.name),
-    state: s(o.state),
-    amount_total: typeof o.amount_total === "number" ? o.amount_total : 0,
-    date_order: s(o.date_order) || undefined,
-    items_summary: itemSummaries.get(o.id as number) || undefined,
-  }));
+/** Live search of sale.order for a partner — best-effort (returns [] if the
+ *  Sales app isn't installed or the lookup fails, rather than throwing). */
+export async function searchQuotations(env: Env, partnerId: number, limit = 20): Promise<Quotation[]> {
+  try {
+    const uid = await odooAuth(env);
+    if (!uid) return [];
+    const r = await odooCall(env, uid, "sale.order", "search_read",
+      [[["partner_id", "child_of", partnerId]]],
+      { fields: ["id", "name", "state", "amount_total", "date_order"], limit, order: "date_order desc" });
+    const orders = ((r.parsed ?? []) as unknown as Array<Record<string, unknown>>);
+    const itemSummaries = await fetchOrderItemSummaries(env, uid, orders.map(o => o.id as number));
+    return orders.map(o => ({
+      id: o.id as number,
+      name: s(o.name),
+      state: s(o.state),
+      amount_total: typeof o.amount_total === "number" ? o.amount_total : 0,
+      date_order: s(o.date_order) || undefined,
+      items_summary: itemSummaries.get(o.id as number) || undefined,
+    }));
+  } catch (e) {
+    console.error("Odoo quotation search failed:", e);
+    return [];
+  }
 }
 
 export interface ContactTotals {
