@@ -713,9 +713,14 @@ async function handleQuotations(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url);
   const contactId = parseInt(url.searchParams.get("contact") ?? "0", 10);
   if (!contactId) return Response.json({ error: "missing contact id" }, { status: 400 });
-  const limit = Math.min(parseInt(url.searchParams.get("limit") ?? "20", 10) || 20, 100);
-  const quotations = await searchQuotations(env, contactId, limit);
-  return Response.json({ quotations });
+  const limit = Math.min(parseInt(url.searchParams.get("limit") ?? "100", 10) || 100, 100);
+  try {
+    const quotations = await searchQuotations(env, contactId, limit);
+    return Response.json({ quotations });
+  } catch (e) {
+    console.error("Odoo quotations failed:", e);
+    return Response.json({ error: "Could not load sales from Odoo" }, { status: 502 });
+  }
 }
 
 // ── Activities: Odoo activities + Google Calendar appointments ─
