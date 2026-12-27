@@ -956,7 +956,8 @@ async function fetchOrderItemSummaries(env: Env, uid: number, orderIds: number[]
       const code = extractProductCode(productLabel);
       const qty = typeof line.product_uom_qty === "number" ? line.product_uom_qty : Number(line.product_uom_qty) || 0;
       const shorthand = code ? ITEM_CODE_SHORTHAND[code] : undefined;
-      const piece = shorthand ? `${fmtQty(qty)}-${shorthand}` : (code || productLabel || "?");
+      const label = code || productLabel || "?";
+      const piece = shorthand ? `${fmtQty(qty)}-${shorthand}` : (qty > 0 ? `${fmtQty(qty)} x ${label}` : label);
       if (!byOrder.has(orderId)) byOrder.set(orderId, []);
       byOrder.get(orderId)!.push(piece);
     }
